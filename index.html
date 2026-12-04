@@ -3,250 +3,415 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>India → Mexico: Aluminium Alloy Export Plan (HS 760120)</title>
+<title>India → Mexico · Aluminium Alloy Export Model (HS 760120)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#1b2430; --muted:#5b6675; --line:#dfe3e8; --bg:#f6f7f9; --card:#fff;
-  --accent:#1f5fa8; --accent-soft:#e7eff8; --gold:#b7791f; --good:#1e7d4f; --warn:#b7791f; --bad:#b42318;
+  --navy:#051C2C; --navy-2:#0B2A42; --blue:#2251FF; --cyan:#00A9F4; --sky:#E8F1FF;
+  --ink:#0F1B26; --text:#2B3440; --muted:#667085; --rule:#D5DAE1; --soft:#F3F5F8; --paper:#FFFFFF;
+  --good:#00875A; --good-soft:#E3F4EC; --warn:#B25E00; --warn-soft:#FDF1E2; --bad:#C2341C; --bad-soft:#FBE9E6;
+  --serif:'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans:'Inter', 'Helvetica Neue', Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45;font-size:15px}
-header.top{background:#12263f;color:#fff;padding:22px 24px 18px}
-header.top h1{margin:0 0 4px;font-size:22px;font-weight:650;letter-spacing:.2px}
-header.top p{margin:0;color:#c9d4e3;font-size:13.5px}
-.summary{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.05)}
-.summary .inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(7,1fr);gap:0}
-.sm{padding:10px 14px;border-right:1px solid var(--line)}
-.sm:last-child{border-right:none}
-.sm .k{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
-.sm .v{font-size:19px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sm .s{font-size:11.5px;color:var(--muted)}
-.flag{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
-nav.steps{max-width:1180px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
-nav.steps a{font-size:13px;text-decoration:none;color:var(--accent);background:var(--accent-soft);padding:5px 10px;border-radius:999px}
-main{max-width:1180px;margin:0 auto;padding:8px 16px 40px}
-section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:16px 0}
-section h2{margin:0 0 4px;font-size:18px}
-section h2 .n{display:inline-block;background:var(--accent);color:#fff;width:24px;height:24px;border-radius:50%;text-align:center;font-size:13px;line-height:24px;margin-right:8px;vertical-align:2px}
-.q{color:var(--muted);margin:0 0 14px;font-size:14px}
-.live{font-size:11px;font-weight:600;color:var(--good);background:#e6f4ec;padding:2px 7px;border-radius:999px;margin-left:8px;vertical-align:3px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
-.kpi{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.kpi .k{font-size:12px;color:var(--muted)}
-.kpi .v{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}
-.kpi .s{font-size:12px;color:var(--muted)}
-table{border-collapse:collapse;width:100%;font-size:13.5px}
-th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
-th{font-size:12px;color:var(--muted);font-weight:600;background:#fafbfc}
-td:first-child,th:first-child{text-align:left}
-tr.hl td{background:#fff8e6;font-weight:600}
-tr.win td{background:#e8f3ec;font-weight:650}
-.tick{color:var(--good);font-weight:700}.cross{color:#9aa3ad}
-.box{border:1px solid var(--line);border-radius:8px;padding:14px}
-.box h3{margin:0 0 10px;font-size:14.5px}
-.ctrl{margin:8px 0 12px}
-.ctrl label{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:3px}
-.ctrl label b{font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:var(--accent)}
-input[type=number]{width:110px;padding:5px 7px;border:1px solid #c8cfd8;border-radius:6px;font:inherit;font-variant-numeric:tabular-nums;text-align:right}
-.row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
-.row:last-child{border-bottom:none}
-.row .val{font-variant-numeric:tabular-nums;font-weight:600}
-.btns{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
-button{font:inherit;font-size:12.5px;border:1px solid #c8cfd8;background:#fff;border-radius:6px;padding:5px 10px;cursor:pointer}
-button:hover{border-color:var(--accent);color:var(--accent)}
-button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.note{font-size:12.5px;color:var(--muted);margin-top:8px}
-.big{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
-.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
-.pill.good{background:#e6f4ec;color:var(--good)}.pill.warn{background:#fdf3e1;color:var(--warn)}.pill.bad{background:#fdeceb;color:var(--bad)}
-.tree{font-family:var(--mono);font-size:13.5px;background:#fafbfc;border:1px solid var(--line);border-radius:8px;padding:12px 14px;line-height:1.7}
-svg text{font-family:inherit}
-.chart{width:100%;height:auto}
-.bar-lbl{font-size:12px;fill:var(--ink)}
-.axis{font-size:11px;fill:var(--muted)}
-footer{max-width:1180px;margin:0 auto;padding:0 16px 30px;font-size:12px;color:var(--muted)}
-@media (max-width:900px){
- .summary .inner{grid-template-columns:repeat(2,1fr)} .sm{border-bottom:1px solid var(--line)}
- .grid2,.grid3{grid-template-columns:1fr} .kpis{grid-template-columns:repeat(2,1fr)}
- .summary{position:static}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--text);background:var(--paper);line-height:1.5;font-size:15px;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+
+/* ---------- Cover ---------- */
+.cover{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;right:-120px;top:-140px;width:560px;height:560px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, rgba(34,81,255,.55), rgba(0,169,244,.15) 55%, transparent 70%)}
+.cover .in{max-width:1240px;margin:0 auto;padding:54px 32px 46px;position:relative;z-index:1}
+.kicker{font-size:12px;letter-spacing:2.4px;text-transform:uppercase;font-weight:600;color:var(--cyan)}
+.cover h1{font-family:var(--serif);font-weight:600;font-size:46px;line-height:1.08;margin:14px 0 14px;max-width:860px;letter-spacing:-.4px}
+.cover .lede{font-size:18px;color:#C9D6E3;max-width:780px;margin:0 0 26px}
+.byline{display:flex;gap:28px;flex-wrap:wrap;font-size:13px;color:#9FB3C8;border-top:1px solid rgba(255,255,255,.16);padding-top:16px}
+.byline b{color:#fff;font-weight:600}
+
+/* ---------- KPI band ---------- */
+.band{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:saturate(1.4) blur(6px);border-bottom:1px solid var(--rule)}
+.band .in{max-width:1240px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:1.15fr repeat(5,1fr) 1.2fr}
+.m{padding:12px 14px 11px;border-left:1px solid var(--rule)}
+.m:first-child{border-left:none;padding-left:0}
+.m .k{font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.m .v{font-family:var(--serif);font-size:23px;font-weight:600;color:var(--ink);line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.m .s{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.verdict{display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;flex:0 0 10px}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:190px 1fr;gap:44px}
+.rail{position:sticky;top:92px;align-self:start;padding-top:44px}
+.rail a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--muted);font-size:13px;padding:7px 0 7px 12px;border-left:2px solid var(--rule)}
+.rail a span{font-family:var(--serif);font-weight:600;color:#98A2B3;font-size:13px;min-width:20px}
+.rail a.on{color:var(--ink);border-left-color:var(--blue);font-weight:600}
+.rail a.on span{color:var(--blue)}
+.rail button{margin-top:18px;width:100%}
+main{min-width:0;padding-bottom:40px}
+
+/* ---------- Executive summary ---------- */
+.exec{margin:44px 0 10px;border-top:3px solid var(--navy);padding-top:18px}
+.exec h2{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--ink);margin:0 0 16px}
+.exec ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 36px}
+.exec li{display:grid;grid-template-columns:34px 1fr;padding:13px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.exec li .n{font-family:var(--serif);font-weight:700;color:var(--blue);font-size:18px;line-height:1.3}
+.exec li b{color:var(--ink)}
+
+/* ---------- Chapters ---------- */
+.ch{padding:54px 0 6px;border-bottom:1px solid var(--rule)}
+.ch:last-of-type{border-bottom:none}
+.ch-head{display:grid;grid-template-columns:64px 1fr;align-items:start;margin-bottom:22px}
+.ch-num{font-family:var(--serif);font-weight:700;font-size:34px;color:var(--blue);line-height:1}
+.ch-label{font-size:11.5px;letter-spacing:2px;text-transform:uppercase;font-weight:600;color:var(--muted);margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.live{font-size:10px;letter-spacing:1.2px;color:#fff;background:var(--blue);padding:2px 7px;border-radius:2px}
+.ch h2{font-family:var(--serif);font-size:30px;line-height:1.18;font-weight:600;color:var(--ink);margin:0;letter-spacing:-.2px}
+.ch .sub{color:var(--muted);font-size:15px;margin:8px 0 0;max-width:820px}
+
+.ex{margin:0 0 30px}
+.ex-t{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:var(--ink);margin:0 0 4px}
+.ex-t i{font-style:normal;color:var(--blue);margin-right:6px}
+.ex-s{font-size:14px;color:var(--muted);margin:0 0 12px}
+.src{font-size:11.5px;color:var(--muted);margin-top:10px;padding-top:8px;border-top:1px solid var(--rule)}
+.src b{font-weight:600;color:var(--text)}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.g-in{display:grid;grid-template-columns:330px 1fr;gap:34px}
+.g-in>*,.g2>*,.g3>*{min-width:0}
+#t_stress td:nth-child(n+3){white-space:nowrap}
+#t_stress td:nth-child(2){min-width:140px}
+#t_stress td,#t_stress th{padding-left:7px;padding-right:7px}
+td .sc{color:#98A2B3;font-weight:400;font-size:11.5px}
+
+/* stat tiles */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border-top:3px solid var(--navy);border-bottom:1px solid var(--rule);margin-bottom:34px}
+.stat{padding:16px 16px 16px 0}
+.stat+.stat{padding-left:16px;border-left:1px solid var(--rule)}
+.stat .k{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.stat .v{font-family:var(--serif);font-size:34px;font-weight:600;color:var(--ink);line-height:1.15;font-variant-numeric:tabular-nums}
+.stat .s{font-size:12.5px;color:var(--muted)}
+
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+thead th, tr.h th{font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:right;padding:9px 10px;border-top:2px solid var(--navy);border-bottom:1px solid var(--navy);vertical-align:bottom}
+td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right}
+td:first-child, th:first-child{text-align:left}
+tr.pass td{background:var(--sky)}
+tr.win td{background:var(--sky);font-weight:600;color:var(--ink)}
+tr.win td:first-child{box-shadow:inset 3px 0 0 var(--blue)}
+tr.worst td{background:var(--warn-soft);font-weight:600}
+.tick{color:var(--good);font-weight:700}.cross{color:#B8C0CC}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;font-weight:600;padding:2px 7px;border-radius:2px}
+.tag.blue{background:var(--blue);color:#fff}.tag.good{background:var(--good-soft);color:var(--good)}.tag.warn{background:var(--warn-soft);color:var(--warn)}.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.scroll{overflow-x:auto}
+
+/* product */
+.tree{font-family:var(--mono);font-size:13.5px;line-height:1.9;border-left:3px solid var(--blue);padding:4px 0 4px 18px;color:var(--text)}
+.tree b{color:var(--ink)}
+.tree .ours{color:var(--blue);font-weight:700}
+
+/* inputs panel */
+.panel{background:var(--soft);padding:20px 20px 10px;border-top:3px solid var(--navy)}
+.panel h4{margin:0 0 12px;font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink)}
+.ctrl{margin:0 0 15px}
+.ctrl label{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--text);margin-bottom:5px}
+.ctrl label b{font-variant-numeric:tabular-nums;color:var(--ink)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;background:#C9D1DC;border-radius:2px;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 1px var(--blue);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 1px var(--blue);cursor:pointer}
+input[type=number]{width:96px;padding:5px 8px;border:1px solid #C3CBD6;border-radius:2px;font:inherit;font-size:13px;font-variant-numeric:tabular-nums;text-align:right;background:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+button{font:inherit;font-size:12px;font-weight:500;border:1px solid #C3CBD6;background:#fff;color:var(--ink);border-radius:2px;padding:6px 11px;cursor:pointer;transition:all .15s}
+button:hover{border-color:var(--blue);color:var(--blue)}
+button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.fx{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #DDE2E8;font-size:13px}
+.fx:last-child{border-bottom:none}
+
+/* results list */
+.res{border-top:3px solid var(--navy)}
+.r{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.r .val{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+.r.big .val{font-family:var(--serif);font-size:24px;white-space:nowrap}
+.r span:first-child{padding-right:12px}
+.r.big span:first-child{font-weight:600;color:var(--ink)}
+
+/* callouts */
+.callout{background:var(--navy);color:#fff;padding:20px 22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin:4px 0 30px}
+.callout .big{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.1}
+.callout .lbl{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--cyan);font-weight:600}
+.callout p{margin:0;color:#C9D6E3;font-size:14px}
+.so{border-left:3px solid var(--blue);padding:4px 0 4px 16px;margin:4px 0 30px;font-family:var(--serif);font-size:18px;color:var(--ink);line-height:1.45}
+
+.chart{width:100%;height:auto;display:block}
+.axis{font-size:10.5px;fill:#8A94A6;font-family:var(--sans)}
+.bar-lbl{font-size:12px;fill:var(--text);font-family:var(--sans)}
+.bar-val{font-size:12px;fill:var(--ink);font-weight:600;font-family:var(--sans)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:16px;height:3px;margin-right:6px;vertical-align:middle}
+
+ol.ntm{margin:0;padding:0;list-style:none;counter-reset:n}
+ol.ntm li{counter-increment:n;display:grid;grid-template-columns:30px 1fr;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px}
+ol.ntm li::before{content:counter(n,decimal-leading-zero);font-family:var(--serif);font-weight:700;color:var(--blue)}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin:6px 0 14px}
+.stop{background:var(--soft);border-top:3px solid var(--navy);padding:9px 12px;font-size:13px;min-width:110px}
+.stop small{display:block;color:var(--muted);font-size:11px}
+.arrow{color:var(--blue);font-weight:700;padding:0 8px}
+
+footer{background:var(--navy);color:#9FB3C8;font-size:12px}
+footer .in{max-width:1240px;margin:0 auto;padding:26px 32px;display:grid;grid-template-columns:2fr 1fr;gap:30px}
+footer b{color:#fff}
+
+@media (max-width:1100px){
+  .wrap{grid-template-columns:1fr}.rail{display:none}
+  .band .in{grid-template-columns:repeat(4,1fr)} .m{border-left:none;padding-left:0}
+}
+@media (max-width:760px){
+  .cover h1{font-size:32px}.band{position:static}.band .in{grid-template-columns:repeat(2,1fr)}
+  .g2,.g3,.g-in,.exec ol,footer .in{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}
+  .stat+.stat{border-left:none;padding-left:0}.ch-head{grid-template-columns:44px 1fr}.ch h2{font-size:24px}
+  .callout{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
-<header class="top">
-  <h1>Export Business Model: Aluminium Alloys, Unwrought (HS 760120), India → Mexico</h1>
-  <p>Interactive prototype · Trade Analytics individual assignment · Swapnonil Mukherjee (DM271086), Great Lakes Institute of Management · Data: ITC Trade Map &amp; Market Access Map (2025)</p>
-</header>
 
-<div class="summary" id="summary">
-  <div class="inner">
-    <div class="sm"><div class="k">Chosen market</div><div class="v" id="s_mkt">–</div><div class="s" id="s_score">–</div></div>
-    <div class="sm"><div class="k">Volume, year 1</div><div class="v" id="s_vol">–</div><div class="s" id="s_volsub">–</div></div>
-    <div class="sm"><div class="k">Revenue</div><div class="v" id="s_rev">–</div><div class="s" id="s_price">–</div></div>
-    <div class="sm"><div class="k">Profit (base)</div><div class="v" id="s_prof">–</div><div class="s" id="s_marg">–</div></div>
-    <div class="sm"><div class="k">Break-even</div><div class="v" id="s_be">–</div><div class="s" id="s_bewk">–</div></div>
-    <div class="sm"><div class="k">Worst-case profit</div><div class="v" id="s_worst">–</div><div class="s" id="s_worstsub">all shocks together</div></div>
-    <div class="sm"><div class="k">Verdict</div><div class="v" id="s_flag" style="font-size:15px">–</div><div class="s" id="s_flagsub">–</div></div>
-  </div>
-</div>
+<header class="cover"><div class="in">
+  <div class="kicker">Export business model · HS 760120 · Aluminium alloys, unwrought</div>
+  <h1 id="heroTitle">India → Mexico: a USD 61 million entry plan for Indian aluminium alloys</h1>
+  <p class="lede">An interactive model that picks the market, sizes year-one volume, stress-tests the economics and checks market access, built on ITC Trade Map and Market Access Map data.</p>
+  <div class="byline"><span>Prepared by <b>Swapnonil Mukherjee</b></span><span>Roll no. <b>DM271086</b></span><span>Section <b>2</b></span><span>Trade Analytics · Great Lakes Institute of Management</span><span>Data year <b>2025</b></span></div>
+</div></header>
 
-<nav class="steps">
-  <a href="#s1">1 · Product &amp; code</a><a href="#s2">2 · Edge</a><a href="#s3">3 · Market choice</a><a href="#s4">4 · How much</a><a href="#s5">5 · Money &amp; risk</a><a href="#s6">6 · Access &amp; plan</a>
-  <button id="resetAll" style="margin-left:auto">Reset all inputs</button>
+<div class="band"><div class="in">
+  <div class="m"><div class="k">Chosen market</div><div class="v" id="s_mkt">–</div><div class="s" id="s_score">–</div></div>
+  <div class="m"><div class="k">Volume, yr 1</div><div class="v" id="s_vol">–</div><div class="s" id="s_volsub">–</div></div>
+  <div class="m"><div class="k">Revenue</div><div class="v" id="s_rev">–</div><div class="s" id="s_price">–</div></div>
+  <div class="m"><div class="k">Profit</div><div class="v" id="s_prof">–</div><div class="s" id="s_marg">–</div></div>
+  <div class="m"><div class="k">Break-even</div><div class="v" id="s_be">–</div><div class="s" id="s_bewk">–</div></div>
+  <div class="m"><div class="k">Worst case</div><div class="v" id="s_worst">–</div><div class="s" id="s_worstsub">all shocks at once</div></div>
+  <div class="m"><div class="k">Verdict</div><div class="v verdict" id="s_flag" style="font-size:17px">–</div><div class="s" id="s_flagsub">–</div></div>
+</div></div>
+
+<div class="wrap">
+<nav class="rail" id="rail">
+  <a href="#s1"><span>01</span>Product</a>
+  <a href="#s2"><span>02</span>India’s edge</a>
+  <a href="#s3"><span>03</span>Market choice</a>
+  <a href="#s4"><span>04</span>How much</a>
+  <a href="#s5"><span>05</span>Money &amp; risk</a>
+  <a href="#s6"><span>06</span>Access &amp; plan</a>
+  <button id="resetAll">Reset all inputs</button>
 </nav>
 
 <main>
 
-<!-- 1 PRODUCT -->
-<section id="s1">
-  <h2><span class="n">1</span>Product and code</h2>
-  <p class="q">What exactly are we exporting?</p>
-  <div class="grid2">
-    <div>
+<section class="exec">
+  <h2>Executive summary</h2>
+  <ol>
+    <li><span class="n">1</span><span><b>India has a real but modest edge.</b> RCA of 1.71 and 2.99% of world exports (rank #10), but it sells ~4% below the world price as a value supplier.</span></li>
+    <li><span class="n">2</span><span><b>The true rivals are the Gulf smelters.</b> UAE, Qatar and Bahrain sell to the same buyers as India (export similarity 0.46–0.59).</span></li>
+    <li><span class="n">3</span><span id="ex3"><b>Mexico is the market to enter first.</b> It wins the scorecard under every weight set tested.</span></li>
+    <li><span class="n">4</span><span id="ex4"><b>The economics are robust.</b></span></li>
+    <li><span class="n">5</span><span><b>The door is open.</b> Mexico charges 0% on Indian, UAE and Qatari alloy alike; the only new hurdle is a 2026 smelt-and-cast declaration.</span></li>
+    <li><span class="n">6</span><span><b>Plan B is Türkiye</b>, but Indian alloy pays a 6% tariff there, so it is a fallback, not a co-lead.</span></li>
+  </ol>
+</section>
+
+<!-- 01 -->
+<section class="ch" id="s1">
+  <div class="ch-head"><div class="ch-num">01</div><div>
+    <div class="ch-label">Product and code</div>
+    <h2>We export unwrought aluminium alloys: ingots and billets that foundries re-melt for auto parts</h2>
+  </div></div>
+  <div class="g2">
+    <div class="ex">
+      <p class="ex-t"><i>Exhibit 1</i>Where the product sits in the Harmonized System</p>
       <div class="tree">
-        Chapter 76 · Aluminium and articles thereof<br>
-        └─ 7601 · Unwrought aluminium<br>
-        &nbsp;&nbsp;&nbsp;├─ 7601 10 · Not alloyed <span style="color:#9aa3ad">(excluded)</span><br>
-        &nbsp;&nbsp;&nbsp;└─ <b>7601 20 · Aluminium alloys, unwrought</b> ← our product
+        <b>76</b> · Aluminium and articles thereof<br>
+        └─ <b>7601</b> · Unwrought aluminium<br>
+        &nbsp;&nbsp;&nbsp;├─ 7601 10 · Not alloyed <span style="color:#98A2B3">(excluded)</span><br>
+        &nbsp;&nbsp;&nbsp;└─ <span class="ours">7601 20 · Aluminium alloys, unwrought</span>
       </div>
-      <p class="note">Raw aluminium mixed with silicon, magnesium etc., sold as ingots and billets that foundries and die-casters melt and shape (largely auto parts). All analysis uses the 6-digit code so countries can be compared. Mexico classifies it as <b>7601.20.02</b>.</p>
+      <p class="src">All analysis at the 6-digit level so countries compare. Mexico’s national line: <b>7601.20.02</b>.</p>
+    </div>
+    <div class="ex">
+      <p class="ex-t"><i>Exhibit 2</i>India’s 8-digit tariff lines</p>
+      <table><thead><tr><th>Code</th><th style="text-align:left">Form</th></tr></thead><tbody id="t_lines"></tbody></table>
+      <p class="src">Exporter profile: <b>Vedanta Ltd</b>, India’s largest primary aluminium producer (2,456 kt in FY26; own smelting and casting at Jharsuguda, Odisha).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="ch" id="s2">
+  <div class="ch-head"><div class="ch-num">02</div><div>
+    <div class="ch-label">Does India have an edge?</div>
+    <h2>India is competitive (RCA 1.71) but a mid-tier, value-priced supplier facing Gulf rivals</h2>
+  </div></div>
+  <div class="stats" id="kpis"></div>
+  <div class="g3">
+    <div class="ex"><p class="ex-t"><i>Exhibit 3</i>RCA has stayed above 1 since 2018</p><p class="ex-s">India’s revealed comparative advantage, 2016–25</p><div id="c_rca"></div><p class="src">RCA = India’s share of 760120 in its exports ÷ world’s share. Trend uses reporting economies only; 2025 headline uses full (mirror) data.</p></div>
+    <div class="ex"><p class="ex-t"><i>Exhibit 4</i>India now sells below the world price</p><p class="ex-s">Unit value, USD per tonne</p><div id="c_uv"></div><p class="src">World avg = Σ value ÷ Σ tonnes of quantity reporters (outliers removed). LME: World Bank Pink Sheet.</p></div>
+    <div class="ex"><p class="ex-t"><i>Exhibit 5</i>Closest rivals are Gulf smelters</p><p class="ex-s">Export similarity index with India, 2025</p><div id="c_esi"></div><p class="src">Finger–Kreinin: Σ min(India’s share, rival’s share) across destination markets. 1 = identical.</p></div>
+  </div>
+  <div class="ex"><p class="ex-t"><i>Exhibit 6</i>RCA of the main exporters, 2025</p><div class="scroll" id="t_rcariv"></div></div>
+</section>
+
+<!-- 03 -->
+<section class="ch" id="s3">
+  <div class="ch-head"><div class="ch-num">03</div><div>
+    <div class="ch-label">Which market first? <span class="live">LIVE</span></div>
+    <h2 id="h3title">Mexico ranks first</h2>
+    <p class="sub">Screen the top 20 importers, score the shortlist of five, and test how sensitive the choice is to the weights. Move the sliders to apply your own judgement.</p>
+  </div></div>
+  <div class="ex">
+    <p class="ex-t"><i>Exhibit 7</i>Screening the top 20 importers (78% of world imports)</p>
+    <p class="ex-s">Pass rules: top 20 by value · imports grew 2021–25 · India already holds ≥ 3%</p>
+    <div class="scroll"><table id="t_screen"></table></div>
+    <p class="src">India’s share here is an estimate (India’s reported exports ÷ importer’s imports); the scorecard uses importers’ own reported shares. Source: ITC Trade Map, 2025.</p>
+  </div>
+  <div class="g-in">
+    <div class="panel">
+      <h4>Scoring weights</h4>
+      <div class="seg" id="presets"></div>
+      <div id="wsliders"></div>
+      <div class="ctrl"><label>India’s existing share counts as…</label>
+        <div class="seg"><button id="shFoot" class="on">Foothold (+)</button><button id="shHead">Headroom (−)</button></div></div>
+      <p class="ex-s" style="font-size:12px">Weights are normalised to 100%. Each criterion is rescaled 0–100 across the five markets (best = 100), then weighted.</p>
     </div>
     <div>
-      <table><thead><tr><th>India 8-digit line</th><th style="text-align:left">Form</th></tr></thead><tbody id="t_lines"></tbody></table>
-      <p class="note">Exporter profile: <b>Vedanta Ltd</b>, India's largest primary aluminium producer (FY26 output 2,456 kt, own smelting and casting at Jharsuguda, Odisha).</p>
+      <div class="ex">
+        <p class="ex-t"><i>Exhibit 8</i>Weighted scorecard</p>
+        <div class="scroll"><table id="t_score"></table></div>
+        <div id="c_score" style="margin-top:14px"></div>
+      </div>
+      <div class="ex">
+        <p class="ex-t"><i>Exhibit 9</i>Robustness: the winner under alternative weight sets</p>
+        <div id="t_robust"></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 2 EDGE -->
-<section id="s2">
-  <h2><span class="n">2</span>Does India have an edge?</h2>
-  <p class="q">India's world position, competitiveness (RCA), price level and closest rivals, 2025.</p>
-  <div class="kpis" id="kpis"></div>
-  <div class="grid3">
-    <div class="box"><h3>RCA over time (1 = break-even line)</h3><div id="c_rca"></div><p class="note">RCA = India's share of 760120 in its exports ÷ world's share. Trend uses reporting economies only; 2025 headline (1.71) uses full data.</p></div>
-    <div class="box"><h3>Unit value, USD per tonne</h3><div id="c_uv"></div><p class="note">India has slipped from a premium to a ~4% discount to the world average since 2022 (value supplier of standard ingots). LME = World Bank Pink Sheet.</p></div>
-    <div class="box"><h3>Export similarity with India (ESI, 2025)</h3><div id="c_esi"></div><p class="note">Finger–Kreinin index over destination markets: Σ min(India's share, rival's share). Top 3 rivals = Gulf smelters selling to the same buyers.</p></div>
-  </div>
-  <div style="margin-top:14px" class="box"><h3>RCA of main exporters, 2025</h3><div id="t_rcariv"></div></div>
-</section>
-
-<!-- 3 MARKET -->
-<section id="s3">
-  <h2><span class="n">3</span>Which market first?<span class="live">LIVE</span></h2>
-  <p class="q">Screen the top 20 importers, score the shortlist of 5, and test how robust the choice is to the weights.</p>
-  <div class="box" style="margin-bottom:14px">
-    <h3>Screening: top 20 importers (78% of world imports)</h3>
-    <div style="overflow-x:auto"><table id="t_screen"></table></div>
-    <p class="note">Pass rules: top-20 by value · import growth 2021–25 &gt; 0 · India share ≥ 3%. India's share here is an estimate (India's exports ÷ importer's imports); the scorecard below uses the importers' own reported shares.</p>
-  </div>
-  <div class="grid2">
-    <div class="box">
-      <h3>Weights</h3>
-      <div class="btns" id="presets"></div>
-      <div id="wsliders"></div>
-      <div class="ctrl"><label>India's share counts as…</label>
-        <div class="btns"><button id="shFoot" class="on">Foothold (higher = better)</button><button id="shHead">Headroom (higher = worse)</button></div></div>
-      <p class="note">Weights are normalised to 100%. Each criterion is rescaled 0–100 across the 5 markets (best = 100, worst = 0), then the weighted sum gives the score.</p>
-    </div>
-    <div class="box">
-      <h3>Weighted scorecard</h3>
-      <div style="overflow-x:auto"><table id="t_score"></table></div>
-      <div id="c_score" style="margin-top:10px"></div>
-    </div>
-  </div>
-  <div class="box" style="margin-top:14px"><h3>Robustness check: winner under alternative weight sets</h3><div id="t_robust"></div></div>
-</section>
-
-<!-- 4 HOW MUCH -->
-<section id="s4">
-  <h2><span class="n">4</span>How much in year 1?<span class="live">LIVE</span></h2>
-  <p class="q">Bottom-up (what Vedanta can ship) checked against top-down (what the chosen market can absorb).</p>
-  <div class="grid2">
-    <div class="box">
-      <h3>Bottom-up inputs</h3>
+<!-- 04 -->
+<section class="ch" id="s4">
+  <div class="ch-head"><div class="ch-num">04</div><div>
+    <div class="ch-label">How much in year 1? <span class="live">LIVE</span></div>
+    <h2 id="h4title">Year-one volume</h2>
+    <p class="sub">Bottom-up (what Vedanta can ship) checked against top-down (what the chosen market can absorb).</p>
+  </div></div>
+  <div class="g-in">
+    <div class="panel">
+      <h4>Volume and price assumptions</h4>
       <div class="ctrl"><label>Tonnes per week <b id="v_tpw"></b></label><input type="range" id="tpw" min="50" max="1500" step="10"></div>
       <div class="ctrl"><label>Operating weeks per year <b id="v_weeks"></b></label><input type="range" id="weeks" min="20" max="52" step="1"></div>
-      <div class="ctrl"><label>Price, USD per tonne (CIF) <b id="v_price"></b></label><input type="range" id="price" min="2000" max="4000" step="10"></div>
-      <div class="btns"><button id="priceMkt">Use India's realised price in chosen market</button><button id="priceLme">LME 2025 + 7% India premium</button></div>
-      <p class="note">"Season" = operating weeks: aluminium has no harvest, so allow for plant maintenance and ~4 weeks of monsoon/port congestion. Default price USD 3,160 = what Mexico paid for Indian alloy in 2025.</p>
+      <div class="ctrl"><label>Price, USD/t (CIF) <b id="v_price"></b></label><input type="range" id="price" min="2000" max="4000" step="10"></div>
+      <div class="seg"><button id="priceMkt">India’s realised price in market</button><button id="priceLme">LME + 7% premium</button></div>
+      <div class="ctrl"><label>Realistic extra share of market <b id="v_share"></b></label><input type="range" id="share" min="0.5" max="10" step="0.5"></div>
+      <p class="ex-s" style="font-size:12px">“Season” = operating weeks: aluminium has no harvest, so allow for maintenance and ~4 weeks of monsoon and port congestion.</p>
     </div>
-    <div class="box">
-      <h3>Top-down check</h3>
-      <div class="ctrl"><label>Realistic extra share of the chosen market <b id="v_share"></b></label><input type="range" id="share" min="0.5" max="10" step="0.5"></div>
-      <div class="row"><span>Chosen market imports, 2025</span><span class="val" id="o_mq"></span></div>
-      <div class="row"><span>India's realised price there</span><span class="val" id="o_mp"></span></div>
-      <div class="row"><span><b>Bottom-up volume</b> (t/week × weeks)</span><span class="val" id="o_bu"></span></div>
-      <div class="row"><span><b>Top-down volume</b> (imports × share)</span><span class="val" id="o_td"></span></div>
-      <div class="row"><span>Gap</span><span class="val" id="o_gap"></span></div>
-      <div class="row"><span>Year-1 revenue</span><span class="val" id="o_rev"></span></div>
-      <div class="row"><span>Share of Vedanta's FY26 output (2,456 kt)</span><span class="val" id="o_ved"></span></div>
-      <p class="note">Imports held flat at 2025 levels (conservative; Mexico's grew 10.7% a year in 2021–25).</p>
+    <div class="ex">
+      <p class="ex-t"><i>Exhibit 10</i>Bottom-up versus top-down</p>
+      <div class="res">
+        <div class="r"><span>Chosen market’s imports, 2025</span><span class="val" id="o_mq"></span></div>
+        <div class="r"><span>India’s realised price there</span><span class="val" id="o_mp"></span></div>
+        <div class="r big"><span>Bottom-up volume (t/week × weeks)</span><span class="val" id="o_bu"></span></div>
+        <div class="r big"><span>Top-down volume (imports × share)</span><span class="val" id="o_td"></span></div>
+        <div class="r"><span>Gap between the two</span><span class="val" id="o_gap"></span></div>
+        <div class="r big"><span>Year-one revenue</span><span class="val" id="o_rev"></span></div>
+        <div class="r"><span>Share of Vedanta’s FY26 output (2,456 kt)</span><span class="val" id="o_ved"></span></div>
+      </div>
+      <div id="c_vol" style="margin-top:16px"></div>
+      <p class="src">Imports held flat at 2025 levels (conservative; Mexico’s grew 10.7% a year in 2021–25). Default price = what Mexico paid for Indian alloy in 2025 (USD 3,162/t). Source: ITC Trade Map.</p>
     </div>
   </div>
 </section>
 
-<!-- 5 MONEY -->
-<section id="s5">
-  <h2><span class="n">5</span>Money and risk<span class="live">LIVE</span></h2>
-  <p class="q">Cost per tonne, fixed costs, break-even and a stress test (CIF Manzanillo: Vedanta pays freight and insurance).</p>
-  <div class="grid3">
-    <div class="box">
-      <h3>Variable cost per tonne</h3>
-      <div class="ctrl"><label>Hot-metal cost (Vedanta FY26 COP) <b id="v_cop"></b></label><input type="range" id="cop" min="1400" max="2400" step="5"></div>
-      <div class="ctrl"><label>Alloying &amp; casting, USD/t <b id="v_alloy"></b></label><input type="range" id="alloy" min="50" max="250" step="5"></div>
-      <div class="ctrl"><label>Rail to port + port/docs, USD/t <b id="v_land"></b></label><input type="range" id="land" min="10" max="100" step="1"></div>
-      <div class="ctrl"><label>Ocean freight per 20-ft container <b id="v_frt"></b></label><input type="range" id="frt" min="1300" max="6000" step="50"></div>
-      <div class="ctrl"><label>Insurance + export finance, % of price <b id="v_pct"></b></label><input type="range" id="pct" min="0" max="2" step="0.1"></div>
-      <div class="row"><span><b>Cost per tonne</b></span><span class="val" id="o_var"></span></div>
-      <p class="note">22 t per 20-ft container. Freight market range USD 1,300–2,800; default 3,000 allows for Vizag feeder + surcharges.</p>
+<!-- 05 -->
+<section class="ch" id="s5">
+  <div class="ch-head"><div class="ch-num">05</div><div>
+    <div class="ch-label">Money and risk <span class="live">LIVE</span></div>
+    <h2 id="h5title">Economics</h2>
+    <p class="sub">Cost per tonne, fixed costs, break-even and a stress test. Terms: CIF Manzanillo, so Vedanta pays freight and insurance.</p>
+  </div></div>
+  <div class="g-in">
+    <div class="panel">
+      <h4>Variable cost per tonne</h4>
+      <div class="ctrl"><label>Hot-metal cost (Vedanta FY26) <b id="v_cop"></b></label><input type="range" id="cop" min="1400" max="2400" step="5"></div>
+      <div class="ctrl"><label>Alloying and casting <b id="v_alloy"></b></label><input type="range" id="alloy" min="50" max="250" step="5"></div>
+      <div class="ctrl"><label>Rail to port, port and documents <b id="v_land"></b></label><input type="range" id="land" min="10" max="100" step="1"></div>
+      <div class="ctrl"><label>Ocean freight per 20-ft box <b id="v_frt"></b></label><input type="range" id="frt" min="1300" max="6000" step="50"></div>
+      <div class="ctrl"><label>Insurance + finance, % of price <b id="v_pct"></b></label><input type="range" id="pct" min="0" max="2" step="0.1"></div>
+      <p class="ex-s" style="font-size:12px;margin-top:4px">22 t per 20-ft box. Freight market range USD 1,300–2,800; default 3,000 allows for the Vizag feeder and surcharges.</p>
     </div>
-    <div class="box">
-      <h3>Fixed costs, year 1 (USD m)</h3>
+    <div>
+      <div class="g2" style="gap:28px">
+        <div class="ex">
+          <p class="ex-t"><i>Exhibit 11</i>Unit economics</p>
+          <div class="res">
+            <div class="r"><span>Price per tonne</span><span class="val" id="o_pr"></span></div>
+            <div class="r"><span>Cost per tonne</span><span class="val" id="o_var"></span></div>
+            <div class="r big"><span>Contribution per tonne</span><span class="val" id="o_con"></span></div>
+            <div class="r"><span>Revenue</span><span class="val" id="o_rev2"></span></div>
+            <div class="r big"><span>Profit (EBITDA-level)</span><span class="val" id="o_prof"></span></div>
+            <div class="r"><span>Margin</span><span class="val" id="o_marg"></span></div>
+          </div>
+        </div>
+        <div class="ex">
+          <p class="ex-t"><i>Exhibit 12</i>Break-even</p>
+          <div class="res">
+            <div class="r big"><span>Break-even volume</span><span class="val" id="o_be"></span></div>
+            <div class="r"><span>Break-even time</span><span class="val" id="o_bewk"></span></div>
+            <div class="r big"><span>Break-even price</span><span class="val" id="o_bep"></span></div>
+          </div>
+          <div id="c_cost" style="margin-top:16px"></div>
+          <p class="src">Cross-check: Vedanta’s own FY26 aluminium EBITDA margin was USD 1,154/t.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+      <div class="g-in" style="margin-top:10px">
+    <div class="panel">
+      <h4>Fixed costs, year 1 (USD m)</h4>
       <div id="fixedInputs"></div>
-      <div class="row"><span><b>Total fixed costs</b></span><span class="val" id="o_fix"></span></div>
-      <p class="note">Smelter overheads are already inside the hot-metal cost; these are Mexico-programme costs only.</p>
+      <div class="fx" style="font-weight:600;color:var(--ink)"><span>Total fixed costs</span><span id="o_fix"></span></div>
+      <p class="ex-s" style="font-size:12px;margin-top:10px">Mexico-programme costs only; smelter overheads sit inside the hot-metal cost.</p>
     </div>
-    <div class="box">
-      <h3>Result</h3>
-      <div class="row"><span>Contribution per tonne</span><span class="val" id="o_con"></span></div>
-      <div class="row"><span>Revenue</span><span class="val" id="o_rev2"></span></div>
-      <div class="row"><span>Profit (EBITDA-level)</span><span class="val" id="o_prof"></span></div>
-      <div class="row"><span>Margin</span><span class="val" id="o_marg"></span></div>
-      <div class="row"><span>Break-even volume</span><span class="val" id="o_be"></span></div>
-      <div class="row"><span>Break-even time</span><span class="val" id="o_bewk"></span></div>
-      <div class="row"><span>Break-even price</span><span class="val" id="o_bep"></span></div>
-      <p class="note">Cross-check: Vedanta's own FY26 aluminium EBITDA margin was USD 1,154/t.</p>
-    </div>
-  </div>
-  <div class="box" style="margin-top:14px">
-    <h3>Stress test (edit the shock sizes)</h3>
-    <div class="btns" style="align-items:center;gap:14px">
-      <span>Price fall % <input type="number" id="sh_p" step="1"></span>
-      <span>Volume fall % <input type="number" id="sh_v" step="1"></span>
-      <span>Freight × <input type="number" id="sh_f" step="0.1"></span>
-      <span>Hot-metal cost rise % <input type="number" id="sh_c" step="1"></span>
-    </div>
-    <div style="overflow-x:auto"><table id="t_stress"></table></div>
-    <div id="c_stress" style="margin-top:10px"></div>
+  <div class="ex">
+        <p class="ex-t"><i>Exhibit 13</i>Stress test: profit under shocks</p>
+        <div class="seg" style="align-items:center;gap:16px;font-size:13px">
+          <span>Price fall % <input type="number" id="sh_p" step="1"></span>
+          <span>Volume fall % <input type="number" id="sh_v" step="1"></span>
+          <span>Freight × <input type="number" id="sh_f" step="0.1"></span>
+          <span>Hot-metal cost rise % <input type="number" id="sh_c" step="1"></span>
+        </div>
+        <div class="scroll"><table id="t_stress"></table></div>
+        <div id="c_stress" style="margin-top:16px"></div>
+        <p class="src">Evidence for shock sizes: India–Europe container rates rose from USD 1,950 to 6,450 in 2026 (MSC); Vedanta flagged upside risk to its FY27 cost guidance of USD 1,650–1,700/t.</p>
+      </div>
   </div>
 </section>
 
-<!-- 6 ACCESS -->
-<section id="s6">
-  <h2><span class="n">6</span>Can we get in, and the plan</h2>
-  <p class="q">Tariffs vs the two closest rivals, non-tariff measures, trade remedies, logistics, risks and the alternative plan.</p>
+<!-- 06 -->
+<section class="ch" id="s6">
+  <div class="ch-head"><div class="ch-num">06</div><div>
+    <div class="ch-label">Can we get in, and the plan</div>
+    <h2>The door is open: 0% tariff, no trade remedies, and one rule to meet</h2>
+  </div></div>
   <div id="accessBox"></div>
 </section>
 
 </main>
-<footer>
-  Sources: ITC Trade Map (exports, imports, quantities, unit values, 2016–2025; mirror data for non-reporting UAE, Russia, Qatar) · ITC Market Access Map (tariffs, NTMs, trade remedies) · Mexico DOF/SIICEX (7601.20.02 exempt; aluminium import notice, 2 Apr 2026) · World Bank Pink Sheet (LME aluminium) · Vedanta FY26 results (output 2,456 kt; cost USD 1,752/t) · freight range iContainers. Cost lines marked "est" are the author's assumptions. Educational prototype, not investment advice.
-</footer>
+</div>
+
+<footer><div class="in">
+  <div><b>Sources.</b> ITC Trade Map (exports, imports, quantities, unit values 2016–2025; mirror data for non-reporting UAE, Russia, Qatar) · ITC Market Access Map (tariffs, NTMs, trade remedies) · Mexico DOF / SIICEX (7601.20.02 exempt; aluminium import notice, 2 Apr 2026) · World Bank Pink Sheet (LME aluminium) · Vedanta FY26 results (output 2,456 kt; cost USD 1,752/t) · iContainers (freight range). Lines marked as estimates are the author’s assumptions.</div>
+  <div><b>Swapnonil Mukherjee</b> · DM271086 · Section 2<br>Trade Analytics, Great Lakes Institute of Management<br>Educational prototype, not investment advice.</div>
+</div></footer>
 
 <script>
 const D = {
@@ -820,8 +985,8 @@ const D = {
 const $ = id => document.getElementById(id);
 const fmt = (x,d=0) => (isFinite(x)? x.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}) : '–');
 const usdm = x => (x<0?'−':'')+'USD '+fmt(Math.abs(x)/1e6,1)+' m';
+const C = {navy:'#051C2C',blue:'#2251FF',cyan:'#00A9F4',grey:'#C9D1DC',mid:'#8A94A6',good:'#00875A',warn:'#B25E00',bad:'#C2341C'};
 
-/* ---------- defaults ---------- */
 const DEF = {
   w:{value:30,growth:30,price:20,share:20}, shareMode:'foot',
   tpw:400, weeks:48, price:3160, share:3,
@@ -830,51 +995,55 @@ const DEF = {
   sh:{p:15,v:30,f:2,c:15}
 };
 let S = JSON.parse(JSON.stringify(DEF));
-const CRIT = [['value','Import value','imports_musd'],['growth','5-yr growth','cagr'],['price','Unit value','uv'],['share','India share','ind_share']];
+const CRIT = [['value','Import value','imports_musd'],['growth','5-year growth','cagr'],['price','Unit value','uv'],['share','India’s share','ind_share']];
 
-/* ---------- small SVG charts ---------- */
+/* ---------- charts ---------- */
 function lineChart(el, years, series, opts={}){
-  const W=340,H=200,pl=40,pr=10,pt=10,pb=28;
+  const W=360,H=210,pl=42,pr=14,pt=12,pb=28;
   const all=series.flatMap(s=>s.v).concat(opts.ref!=null?[opts.ref]:[]);
   let lo=opts.min!=null?opts.min:Math.min(...all), hi=Math.max(...all); const pad=(hi-lo)*0.08; lo=opts.min!=null?lo:lo-pad; hi+=pad;
   const x=i=>pl+i*(W-pl-pr)/(years.length-1), y=v=>pt+(hi-v)*(H-pt-pb)/(hi-lo);
   let g='';
-  for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="#eef0f3"/><text class="axis" x="${pl-5}" y="${y(v)+4}" text-anchor="end">${fmt(v,opts.dec||0)}</text>`;}
+  for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="${k===0?'#9AA4B2':'#E6EAF0'}"/><text class="axis" x="${pl-6}" y="${y(v)+4}" text-anchor="end">${fmt(v,opts.dec||0)}</text>`;}
   years.forEach((yr,i)=>{ if(i%(opts.step||1)===0||i===years.length-1) g+=`<text class="axis" x="${x(i)}" y="${H-8}" text-anchor="middle">${yr}</text>`;});
-  if(opts.ref!=null) g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(opts.ref)}" y2="${y(opts.ref)}" stroke="#b42318" stroke-dasharray="4 3"/>`;
-  series.forEach(s=>{ g+=`<polyline fill="none" stroke="${s.c}" stroke-width="${s.w||2}" ${s.dash?'stroke-dasharray="5 3"':''} points="${s.v.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
-     s.v.forEach((v,i)=>{ if(i===s.v.length-1) g+=`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="${s.c}"/>`;}); });
-  let lg=''; series.forEach((s,i)=>{lg+=`<span style="display:inline-flex;align-items:center;margin-right:10px;font-size:12px"><span style="width:14px;height:3px;background:${s.c};display:inline-block;margin-right:4px"></span>${s.n}</span>`;});
-  el.innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}">${g}</svg><div>${lg}</div>`;
+  if(opts.ref!=null) g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(opts.ref)}" y2="${y(opts.ref)}" stroke="${C.warn}" stroke-dasharray="4 3"/><text class="axis" x="${W-pr}" y="${y(opts.ref)-5}" text-anchor="end" style="fill:${C.warn}">RCA = 1</text>`;
+  series.forEach(s=>{ g+=`<polyline fill="none" stroke="${s.c}" stroke-width="${s.w||2.2}" stroke-linejoin="round" ${s.dash?'stroke-dasharray="5 4"':''} points="${s.v.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`;
+    const i=s.v.length-1; g+=`<circle cx="${x(i)}" cy="${y(s.v[i])}" r="3.5" fill="${s.c}"/>`; });
+  el.innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}">${g}</svg><div class="legend">${series.map(s=>`<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')}</div>`;
 }
 function barChart(el, items, opts={}){
-  const W=opts.W||340, rh=opts.rh||20, lw=opts.lw||92, H=items.length*rh+6, max=opts.max||Math.max(...items.map(i=>i.v));
+  const W=opts.W||360, rh=opts.rh||24, lw=opts.lw||96, rp=opts.rp||70, H=items.length*rh+4, max=opts.max||Math.max(...items.map(i=>Math.abs(i.v)))||1;
   let g='';
-  items.forEach((it,i)=>{const y=i*rh+3, w=Math.max(0,(W-lw-(opts.rp||48))*it.v/max);
-    g+=`<text class="bar-lbl" x="${lw-6}" y="${y+rh*0.68}" text-anchor="end">${it.l}</text><rect x="${lw}" y="${y+3}" width="${w}" height="${rh-7}" rx="3" fill="${it.c||'#9db7d6'}"/><text class="bar-lbl" x="${lw+w+5}" y="${y+rh*0.68}" style="font-weight:600">${opts.f?opts.f(it.v):fmt(it.v,2)}</text>`;});
+  items.forEach((it,i)=>{const y=i*rh+2, w=Math.max(0,(W-lw-rp)*Math.max(0,it.v)/max);
+    g+=`<text class="bar-lbl" x="${lw-8}" y="${y+rh*0.62}" text-anchor="end">${it.l}</text><rect x="${lw}" y="${y+4}" width="${w}" height="${rh-9}" fill="${it.c||C.grey}"/><text class="bar-val" x="${lw+w+6}" y="${y+rh*0.62}">${opts.f?opts.f(it.v):fmt(it.v,2)}</text>`;});
+  g+=`<line x1="${lw}" x2="${lw}" y1="0" y2="${H}" stroke="#9AA4B2"/>`;
   el.innerHTML=`<svg class="chart" style="max-width:${W}px" viewBox="0 0 ${W} ${H}">${g}</svg>`;
 }
+function stackBar(el, parts, total, label){
+  const W=520,H=56,pl=0; let x=0, g='';
+  parts.forEach(p=>{const w=W*p.v/total; g+=`<rect x="${x}" y="8" width="${Math.max(0,w)}" height="24" fill="${p.c}"/>`; if(w>46) g+=`<text x="${x+w/2}" y="25" text-anchor="middle" style="font-size:11px;fill:#fff;font-weight:600;font-family:var(--sans)">${fmt(p.v)}</text>`; x+=w;});
+  el.innerHTML=`<p class="ex-s" style="margin:0 0 2px;font-size:12px">${label}</p><svg class="chart" style="max-width:${W}px" viewBox="0 0 ${W} ${H-16}">${g}</svg><div class="legend">${parts.map(p=>`<span><i style="background:${p.c};height:10px;width:10px"></i>${p.n}</span>`).join('')}</div>`;
+}
 
-/* ---------- static sections ---------- */
+/* ---------- static ---------- */
 function renderStatic(){
   $('t_lines').innerHTML=D.india_lines.map(([c,f])=>`<tr><td style="font-family:var(--mono)">${c.slice(0,4)} ${c.slice(4,6)} ${c.slice(6)}</td><td style="text-align:left">${f}</td></tr>`).join('');
   const e=D.edge;
-  const k=[['India exports, 2025','USD '+fmt(e.india_exports_musd/1000,2)+' bn',fmt(e.india_qty_t)+' t'],['World share',fmt(e.share_pct,2)+'%','of USD '+fmt(e.world_exports_musd/1000,1)+' bn'],['World rank','#'+e.rank,'behind UAE, Norway, Bahrain…'],['RCA, 2025',fmt(e.rca_2025,2),'> 1 = competitive'],['Unit value vs world',fmt(e.uv.india)+' / '+fmt(e.uv.world),'USD/t · ratio '+fmt(e.uv.india/e.uv.world,2)]];
-  $('kpis').innerHTML=k.map(([a,b,c])=>`<div class="kpi"><div class="k">${a}</div><div class="v">${b}</div><div class="s">${c}</div></div>`).join('');
+  const k=[['Exports 2025, USD',fmt(e.india_exports_musd/1000,2)+' bn',fmt(e.india_qty_t)+' tonnes'],['World share',fmt(e.share_pct,2)+'%','of USD '+fmt(e.world_exports_musd/1000,1)+' bn'],['World rank','#'+e.rank,'behind UAE, Norway, Bahrain'],['RCA 2025',fmt(e.rca_2025,2),'> 1 = competitive'],['Unit value, USD/t',fmt(e.uv.india),'vs world '+fmt(e.uv.world)+' (−4%)']];
+  $('kpis').innerHTML=k.map(([a,b,c])=>`<div class="stat"><div class="k">${a}</div><div class="v">${b}</div><div class="s">${c}</div></div>`).join('');
   const yrs=Object.keys(e.rca_trend);
-  lineChart($('c_rca'),yrs,[{n:'India RCA',c:'#1f5fa8',v:yrs.map(y=>e.rca_trend[y])}],{ref:1,min:0,dec:1,step:3});
+  lineChart($('c_rca'),yrs,[{n:'India RCA',c:C.blue,v:yrs.map(y=>e.rca_trend[y])}],{ref:1,min:0,dec:1,step:3});
   const uy=Object.keys(e.uv_trend);
-  lineChart($('c_uv'),uy,[{n:'World avg',c:'#5b6675',v:uy.map(y=>e.uv_trend[y][0])},{n:'India',c:'#1f5fa8',v:uy.map(y=>e.uv_trend[y][1])},{n:'LME',c:'#b7791f',dash:1,v:uy.map(y=>e.uv_trend[y][2])}],{step:3});
+  lineChart($('c_uv'),uy,[{n:'World avg',c:C.navy,v:uy.map(y=>e.uv_trend[y][0])},{n:'India',c:C.blue,v:uy.map(y=>e.uv_trend[y][1])},{n:'LME',c:C.mid,dash:1,v:uy.map(y=>e.uv_trend[y][2])}],{step:3});
   const nm={ARE:'UAE',QAT:'Qatar',BHR:'Bahrain',CHN:'China',MYS:'Malaysia',RUS:'Russia',USA:'USA',NLD:'Netherlands',CAN:'Canada',ITA:'Italy',NOR:'Norway',DEU:'Germany'};
-  barChart($('c_esi'),Object.entries(e.esi_2025).map(([c,v])=>({l:nm[c]||c,v,c:e.top3_rivals.includes(c)?'#1f5fa8':'#c5d3e3'})),{max:1});
+  barChart($('c_esi'),Object.entries(e.esi_2025).map(([c,v])=>({l:nm[c]||c,v,c:e.top3_rivals.includes(c)?C.blue:C.grey})),{max:1,rh:20,rp:40});
   const r=Object.entries(e.rca_rivals).sort((a,b)=>b[1]-a[1]);
-  $('t_rcariv').innerHTML='<table><tr>'+r.map(([n])=>`<th style="text-align:center">${n}</th>`).join('')+'</tr><tr>'+r.map(([n,v])=>`<td style="text-align:center;${n==='India'?'font-weight:700;color:#1f5fa8':''}">${fmt(v,1)}</td>`).join('')+'</tr></table><p class="note">Leaders all have cheap power (gas in the Gulf, hydro in Norway/Canada); India is competitive but a mid-tier specialist.</p>';
-  // screening
+  $('t_rcariv').innerHTML='<table><thead><tr>'+r.map(([n])=>`<th style="text-align:center">${n}</th>`).join('')+'</tr></thead><tbody><tr>'+r.map(([n,v])=>`<td style="text-align:center;${n==='India'?'font-weight:700;color:'+C.blue:''}">${fmt(v,1)}</td>`).join('')+'</tr></tbody></table><p class="src">Leaders all have cheap power (gas in the Gulf, hydro in Norway and Canada); India is competitive but a mid-tier specialist. Source: ITC Trade Map, 2025.</p>';
   const t=D.screen_top20;
-  $('t_screen').innerHTML='<tr><th>#</th><th style="text-align:left">Importer</th><th>Imports 2025 (USD m)</th><th>Growth 21–25 %/yr</th><th>Unit value</th><th>India share (est.)</th><th>Gulf rivals share</th><th>Size</th><th>Growing</th><th>India ≥3%</th><th>Shortlist</th></tr>'+
+  $('t_screen').innerHTML='<thead><tr><th>#</th><th style="text-align:left">Importer</th><th>Imports 2025, USD m</th><th>Growth 21–25, %/yr</th><th>Unit value, USD/t</th><th>India share (est.)</th><th>Gulf rivals’ share</th><th style="text-align:center">Size</th><th style="text-align:center">Growing</th><th style="text-align:center">India ≥ 3%</th><th style="text-align:center">Shortlist</th></tr></thead><tbody>'+
    t.map((x,i)=>{const isI=x.name==='India';const pass=!isI&&x.pass_growth&&x.pass_share;
     const tk=b=>b?'<span class="tick">✓</span>':'<span class="cross">✗</span>';
-    return `<tr class="${pass?'hl':''}"><td>${i+1}</td><td style="text-align:left">${x.name}${isI?' <span class="note">(home market, excluded)</span>':''}</td><td>${fmt(x.imports_kusd/1000)}</td><td>${fmt(x.cagr21_25,1)}</td><td>${x.uv?fmt(x.uv):'n/a'}</td><td>${fmt(x.ind_share_est,1)}%</td><td>${fmt(x.gulf_share,0)}%</td><td>${tk(true)}</td><td>${tk(x.pass_growth)}</td><td>${tk(!isI&&x.pass_share)}</td><td>${pass?'<b>Yes</b>':''}</td></tr>`;}).join('');
+    return `<tr class="${pass?'pass':''}"><td>${i+1}</td><td style="text-align:left">${x.name}${isI?' <span style="color:#98A2B3">(home, excluded)</span>':''}</td><td>${fmt(x.imports_kusd/1000)}</td><td>${fmt(x.cagr21_25,1)}</td><td>${x.uv?fmt(x.uv):'n/a'}</td><td>${fmt(x.ind_share_est,1)}%</td><td>${fmt(x.gulf_share,0)}%</td><td style="text-align:center">${tk(true)}</td><td style="text-align:center">${tk(x.pass_growth)}</td><td style="text-align:center">${tk(!isI&&x.pass_share)}</td><td style="text-align:center">${pass?'<span class="tag blue">Yes</span>':''}</td></tr>`;}).join('')+'</tbody>';
 }
 
 /* ---------- scorecard ---------- */
@@ -888,8 +1057,8 @@ function scoreWith(w, mode){
   return sc.sort((a,b)=>b.score-a.score);
 }
 function renderPresets(){
-  const P=[['Base 30/30/20/20',[30,30,20,20]],['Equal 25 each',[25,25,25,25]],['Growth-heavy 20/50/15/15',[20,50,15,15]],['Size-heavy 50/20/15/15',[50,20,15,15]]];
-  $('presets').innerHTML=P.map(([n,a],i)=>`<button data-p="${i}">${n}</button>`).join('');
+  const P=[['Base 30/30/20/20',[30,30,20,20]],['Equal',[25,25,25,25]],['Growth-heavy',[20,50,15,15]],['Size-heavy',[50,20,15,15]]];
+  $('presets').innerHTML=P.map(([n],i)=>`<button data-p="${i}">${n}</button>`).join('');
   $('presets').querySelectorAll('button').forEach(b=>b.onclick=()=>{const a=P[+b.dataset.p][1];CRIT.forEach(([k],i)=>S.w[k]=a[i]);syncInputs();update();});
   $('wsliders').innerHTML=CRIT.map(([k,l])=>`<div class="ctrl"><label>${l} <b id="wv_${k}"></b></label><input type="range" min="0" max="100" step="5" id="w_${k}"></div>`).join('');
   CRIT.forEach(([k])=>$('w_'+k).oninput=e=>{S.w[k]=+e.target.value;update();});
@@ -897,23 +1066,23 @@ function renderPresets(){
 }
 function renderScore(){
   const tot=Object.values(S.w).reduce((a,b)=>a+b,0)||1;
-  CRIT.forEach(([k])=>$('wv_'+k).textContent=S.w[k]+'  ('+fmt(S.w[k]/tot*100,0)+'%)');
+  CRIT.forEach(([k])=>$('wv_'+k).textContent=fmt(S.w[k]/tot*100,0)+'%');
   $('shFoot').classList.toggle('on',S.shareMode==='foot'); $('shHead').classList.toggle('on',S.shareMode==='head');
   const sc=scoreWith(S.w,S.shareMode);
-  $('t_score').innerHTML='<tr><th>Rank</th><th style="text-align:left">Market</th><th>Imports USD m</th><th>Growth %</th><th>Unit value</th><th>India share</th><th>Score</th></tr>'+
-    sc.map((s,i)=>`<tr class="${i===0?'win':''}"><td>${i+1}</td><td style="text-align:left">${s.m.label}</td><td>${fmt(s.m.imports_musd)}<br><span class="note">${fmt(s.parts.value)}</span></td><td>${fmt(s.m.cagr,1)}<br><span class="note">${fmt(s.parts.growth)}</span></td><td>${fmt(s.m.uv)}<br><span class="note">${fmt(s.parts.price)}</span></td><td>${fmt(s.m.ind_share,1)}%<br><span class="note">${fmt(s.parts.share)}</span></td><td><b>${fmt(s.score,1)}</b></td></tr>`).join('')+
-    '<tr><td colspan="7" class="note" style="text-align:left">Small grey numbers = 0–100 scores. India share and rival data: importers\' own 2025 figures (Trade Map).</td></tr>';
-  barChart($('c_score'),sc.map((s,i)=>({l:s.m.label,v:s.score,c:i===0?'#1e7d4f':'#c5d3e3'})),{max:100,W:420,f:v=>fmt(v,1)});
-  // robustness
-  const sets=[['Your weights',S.w,S.shareMode],['Base 30/30/20/20',{value:30,growth:30,price:20,share:20},'foot'],['Equal 25 each',{value:25,growth:25,price:25,share:25},'foot'],['Growth-heavy',{value:20,growth:50,price:15,share:15},'foot'],['Size-heavy',{value:50,growth:20,price:15,share:15},'foot'],['Base, share as headroom',{value:30,growth:30,price:20,share:20},'head']];
+  $('t_score').innerHTML='<thead><tr><th>Rank</th><th style="text-align:left">Market</th><th>Imports, USD m</th><th>Growth, %/yr</th><th>Unit value, USD/t</th><th>India’s share</th><th>Score</th></tr></thead><tbody>'+
+    sc.map((s,i)=>`<tr class="${i===0?'win':''}"><td>${i+1}</td><td style="text-align:left">${s.m.label}</td><td>${fmt(s.m.imports_musd)} <span class="sc">· ${fmt(s.parts.value)}</span></td><td>${fmt(s.m.cagr,1)} <span class="sc">· ${fmt(s.parts.growth)}</span></td><td>${fmt(s.m.uv)} <span class="sc">· ${fmt(s.parts.price)}</span></td><td>${fmt(s.m.ind_share,1)}% <span class="sc">· ${fmt(s.parts.share)}</span></td><td><b>${fmt(s.score,1)}</b></td></tr>`).join('')+'</tbody>';
+  barChart($('c_score'),sc.map((s,i)=>({l:s.m.label,v:s.score,c:i===0?C.blue:C.grey})),{max:100,W:520,f:v=>fmt(v,1)});
+  const sets=[['Your weights',S.w,S.shareMode],['Base 30/30/20/20',{value:30,growth:30,price:20,share:20},'foot'],['Equal 25 each',{value:25,growth:25,price:25,share:25},'foot'],['Growth-heavy 20/50/15/15',{value:20,growth:50,price:15,share:15},'foot'],['Size-heavy 50/20/15/15',{value:50,growth:20,price:15,share:15},'foot'],['Base, share as headroom',{value:30,growth:30,price:20,share:20},'head']];
   const res=sets.map(([n,w,m])=>{const r=scoreWith(w,m);return [n,r[0].m.label,r[0].score,r[1].m.label,r[1].score];});
   const winners=new Set(res.slice(1).map(r=>r[1]));
-  $('t_robust').innerHTML='<table><tr><th style="text-align:left">Weight set</th><th style="text-align:left">Winner</th><th>Score</th><th style="text-align:left">Runner-up</th><th>Score</th></tr>'+res.map((r,i)=>`<tr ${i===0?'class="hl"':''}><td>${r[0]}</td><td style="text-align:left"><b>${r[1]}</b></td><td>${fmt(r[2],1)}</td><td style="text-align:left">${r[3]}</td><td>${fmt(r[4],1)}</td></tr>`).join('')+'</table>'+
-    `<p class="note">${winners.size===1?'<span class="pill good">Robust</span> The same market wins under every standard weight set.':'<span class="pill warn">Sensitive</span> The winner changes with the weights — choose a primary and a backup market.'}</p>`;
+  $('t_robust').innerHTML='<table><thead><tr><th>Weight set</th><th style="text-align:left">Winner</th><th>Score</th><th style="text-align:left">Runner-up</th><th>Score</th></tr></thead><tbody>'+res.map((r,i)=>`<tr class="${i===0?'pass':''}"><td>${r[0]}</td><td style="text-align:left"><b>${r[1]}</b></td><td>${fmt(r[2],1)}</td><td style="text-align:left">${r[3]}</td><td>${fmt(r[4],1)}</td></tr>`).join('')+'</tbody></table>'+
+    `<p class="src">${winners.size===1?'<span class="tag good">Robust</span>&nbsp; The same market wins under every standard weight set.':'<span class="tag warn">Sensitive</span>&nbsp; The winner changes with the weights: keep a primary and a backup market.'} Scores rescale 0–100 within the five markets. Source: ITC Trade Map, importers’ 2025 data.</p>`;
+  $('h3title').textContent=`${sc[0].m.label} ranks first with ${fmt(sc[0].score,1)} points, well ahead of ${sc[1].m.label} (${fmt(sc[1].score,1)})`;
+  $('ex3').innerHTML=`<b>${sc[0].m.label} is the market to enter first.</b> ${winners.size===1?'It wins the scorecard under every weight set tested.':'Note: the winner shifts with weights; keep a backup.'} Backup: ${sc[1].m.label}.`;
   return sc;
 }
 
-/* ---------- money model ---------- */
+/* ---------- money ---------- */
 function model(o){
   const vol=o.tpw*o.weeks, frtT=o.frt/22, varc=o.cop+o.alloy+o.land+frtT+o.price*o.pct/100;
   const con=o.price-varc, F=Object.values(o.fixed).reduce((a,b)=>a+b,0)*1e6;
@@ -925,55 +1094,65 @@ function stressSet(){
   return [
     ['Base','—',b],
     ['S1 · LME slump',`price −${sh.p}%`,{...b,price:b.price*(1-sh.p/100)}],
-    ['S2 · Weak demand + freight spike',`volume −${sh.v}%, freight ×${sh.f}`,{...b,tpw:b.tpw*(1-sh.v/100),frt:b.frt*sh.f}],
-    ['S3 · Energy cost shock',`hot-metal cost +${sh.c}%`,{...b,cop:b.cop*(1+sh.c/100)}],
-    ['Worst case (all together)','S1 + S2 + S3',{...b,price:b.price*(1-sh.p/100),tpw:b.tpw*(1-sh.v/100),frt:b.frt*sh.f,cop:b.cop*(1+sh.c/100)}]
+    ['S2 · Demand + freight',`volume −${sh.v}%, freight ×${sh.f}`,{...b,tpw:b.tpw*(1-sh.v/100),frt:b.frt*sh.f}],
+    ['S3 · Cost shock',`hot-metal +${sh.c}%`,{...b,cop:b.cop*(1+sh.c/100)}],
+    ['Worst case','all three together',{...b,price:b.price*(1-sh.p/100),tpw:b.tpw*(1-sh.v/100),frt:b.frt*sh.f,cop:b.cop*(1+sh.c/100)}]
   ].map(([n,d,o])=>[n,d,model(o)]);
 }
 
 /* ---------- access ---------- */
 function renderAccess(mkt){
-  const A=D.access;
-  const risk=`<div class="box" style="margin-top:14px"><h3>Risks and responses</h3><table>
-  <tr><th style="text-align:left">Risk</th><th style="text-align:left">What could happen</th><th style="text-align:left">Response</th></tr>
-  <tr><td>LME price falls</td><td style="text-align:left">Price −15% (stress S1)</td><td style="text-align:left">Hedge on LME/MCX when orders are booked</td></tr>
-  <tr><td>Freight spike / West Asia disruption</td><td style="text-align:left">Freight ×2 (S2); India–Europe rates tripled in 2026</td><td style="text-align:left">Annual freight contracts; routing via Colombo/Singapore</td></tr>
-  <tr><td>Energy / alumina cost shock</td><td style="text-align:left">Hot-metal cost +15% (S3)</td><td style="text-align:left">LME-linked price + premium so cost passes through</td></tr>
-  <tr><td>Mexico policy reversal</td><td style="text-align:left">Mexico tried a 20% tariff in April 2024</td><td style="text-align:left">Keep Plan B (Türkiye) qualified with buyers</td></tr>
-  <tr><td>Gulf price war</td><td style="text-align:left">UAE already holds 33% of Mexico's imports</td><td style="text-align:left">Compete on auto-grade quality and reliability (consignment stock in Mexico)</td></tr>
-  <tr><td>US–Mexico melt-and-pour rules</td><td style="text-align:left">Buyers exporting to the US pushed to North American metal</td><td style="text-align:left">Target domestic-market die-casters; full smelt-and-cast traceability</td></tr>
-  <tr><td>Exchange rate</td><td style="text-align:left">INR/USD swings</td><td style="text-align:left">USD revenue (a weaker rupee helps); partial hedge</td></tr></table></div>`;
-  const plan=`<div class="grid2" style="margin-top:14px">
-   <div class="box"><h3>Logistics route</h3><p style="margin:0">Jharsuguda smelter (Odisha) → rail → <b>Vizag</b> (backup Paradip) → feeder to Colombo/Singapore → trans-Pacific → <b>Manzanillo</b>, Mexico (rail to the Bajío auto cluster).</p>
-   <div class="row"><span>Incoterm</span><span class="val">CIF Manzanillo</span></div><div class="row"><span>Cargo</span><span class="val">20-ft containers, ~22 t (~${fmt(S.tpw/22)} a week)</span></div><div class="row"><span>Transit</span><span class="val">~35–45 days (estimate)</span></div>
-   <p class="note">Documents: IEC, RCMC (EEPC India), invoice, packing list, bill of lading, mill test certificate, certificate of origin, smelt-and-cast declaration, insurance certificate, NOM-050 labels.</p></div>
-   <div class="box"><h3>Alternative plan</h3><p style="margin:0"><b>Plan B: Türkiye</b>, 2nd in most weight sets (+4.7% a year, India already 5.2%). Weaker on access: Indian alloy pays a <b>6% MFN tariff</b> there (≈ USD 170/t), while Mexico charges 0%. <b>Plan C: Viet Nam</b>, where Gulf rivals hold only 5%.</p>
-   <p class="note">Trigger to switch: Mexico re-imposes a tariff, or worst-case conditions persist for two quarters.</p></div></div>`;
-  if(mkt!=='MEX'){
-    const t=mkt==='TUR'?`<p>India → Türkiye: <b>MFN 6%</b> (Macmap, tariff year 2026), no preferential rate, no trade remedies, NTMs not reported.</p>`:'';
-    $('accessBox').innerHTML=`<div class="box"><span class="pill warn">Note</span> With your current weights the winner is not Mexico. Tariff and NTM data were downloaded for Mexico (primary) and Türkiye (Plan B) only.${t}</div>`+accessMexico()+risk+plan; return;
-  }
-  $('accessBox').innerHTML=accessMexico()+risk+plan;
-}
-function accessMexico(){
   const m=D.access.Mexico;
-  return `<div class="grid2"><div class="box"><h3>Mexico tariffs on 7601.20.02 (vs closest rivals)</h3><table>
-  <tr><th style="text-align:left">Exporter</th><th>MFN</th><th>Preferential</th><th>Trade remedies</th></tr>
-  ${['India','UAE','Qatar'].map(c=>`<tr><td>${c}</td><td>${m[c].mfn}%</td><td>none (no FTA)</td><td>${m[c].remedies}</td></tr>`).join('')}
-  <tr><td>USA / Canada</td><td>0%</td><td>USMCA</td><td>none</td></tr></table>
-  <p class="note"><span class="pill good">Door open</span> Mexico charges 0% on aluminium alloys from all sources. It imposed a temporary 20% on non-FTA countries in April 2024 but removed it on 8 May 2024 because Mexico has no primary smelters; the line was not part of the January 2026 increase on 1,463 non-FTA lines (SIICEX: "Ex."). India competes on <b>equal tariff terms</b> with UAE and Qatar, so it must win on price, quality and reliability.</p></div>
-  <div class="box"><h3>Non-tariff measures</h3><div class="row"><span>Measures listed in Macmap</span><span class="val">${m.ntm_count_macmap}</span></div>
-  <ol style="margin:8px 0 0 18px;padding:0;font-size:13.5px">
-   <li><b>Automatic import notice for aluminium</b> (DOF, 2 Apr 2026): declare the country of smelt and cast (licensing/monitoring, anti-triangulation with the US). Easy for an integrated smelter like Vedanta.</li>
-   <li><b>Labelling, NOM-050-SCFI-2004</b> (TBT, B310): commercial information on goods sold in Mexico.</li>
-   <li><b>SPS:</b> not applicable (metal, not food or plant product).</li></ol>
-  <p class="note">16% IVA applies to all origins and is creditable for business buyers. Trade remedies: none on 760120; watch Mexico's anti-dumping case on aluminium profiles from China (different product).</p></div></div>`;
+  const note = mkt!=='MEX' ? `<div class="callout" style="background:${C.warn}"><div><div class="lbl" style="color:#fff">Note</div></div><p style="color:#fff">With your current weights the winner is ${currentMkt.label}, not Mexico. Tariff and NTM data were downloaded for Mexico (primary) and Türkiye (Plan B) only${mkt==='TUR'?': India → Türkiye pays a 6% MFN tariff, no preference, no trade remedies.':'.'}</p></div>` : '';
+  $('accessBox').innerHTML = note + `
+  <div class="g2">
+    <div class="ex"><p class="ex-t"><i>Exhibit 14</i>Mexico’s tariff on 7601.20.02, India versus closest rivals</p>
+      <table><thead><tr><th>Exporter</th><th>MFN</th><th style="text-align:left">Preferential</th><th style="text-align:left">Trade remedies</th></tr></thead><tbody>
+      ${['India','UAE','Qatar'].map(c=>`<tr class="${c==='India'?'pass':''}"><td>${c}${c!=='India'?' <span style="color:#98A2B3">(rival)</span>':''}</td><td>${m[c].mfn}%</td><td style="text-align:left">none (no FTA)</td><td style="text-align:left">${m[c].remedies}</td></tr>`).join('')}
+      <tr><td>USA / Canada</td><td>0%</td><td style="text-align:left">USMCA</td><td style="text-align:left">None</td></tr></tbody></table>
+      <p class="src">Mexico imposed a temporary 20% on non-FTA countries in April 2024 and removed it on 8 May 2024 because it has no primary smelters; the line was left out of the January 2026 increase on 1,463 non-FTA lines (SIICEX: “Ex.”). Sources: ITC Market Access Map; DOF; SIICEX.</p></div>
+    <div class="ex"><p class="ex-t"><i>Exhibit 15</i>Non-tariff measures: Macmap lists ${m.ntm_count_macmap}; three matter</p>
+      <ol class="ntm">
+        <li><span><b>Aluminium import notice</b> (DOF, 2 Apr 2026): declare the country of smelt and cast. Licensing and monitoring against trans-shipment to the US; easy for an integrated smelter like Vedanta.</span></li>
+        <li><span><b>Labelling, NOM-050-SCFI-2004</b> (TBT, B310): commercial information on goods sold in Mexico.</span></li>
+        <li><span><b>SPS</b>: not applicable, as this is a metal, not a food or plant product.</span></li>
+      </ol>
+      <p class="src">16% IVA applies to all origins and is creditable for business buyers. Trade remedies: none on 760120; watch Mexico’s anti-dumping case on aluminium profiles from China (a different product).</p></div>
+  </div>
+  <div class="so">India competes with the UAE and Qatar on equal tariff terms, so it must win on price, auto-grade quality and reliable supply.</div>
+  <div class="ex"><p class="ex-t"><i>Exhibit 16</i>Logistics route, CIF Manzanillo</p>
+    <div class="route">
+      <div class="stop"><b>Jharsuguda</b><small>Vedanta smelter, Odisha</small></div><span class="arrow">→</span>
+      <div class="stop"><b>Vizag</b><small>by rail; backup Paradip</small></div><span class="arrow">→</span>
+      <div class="stop"><b>Colombo / Singapore</b><small>feeder transshipment</small></div><span class="arrow">→</span>
+      <div class="stop"><b>Manzanillo</b><small>Pacific port, rail to Bajío</small></div>
+    </div>
+    <p class="ex-s" style="margin:0">20-ft containers of ~22 t (about ${fmt(S.tpw/22)} a week) · transit ~35–45 days · documents: IEC, RCMC (EEPC India), invoice, packing list, bill of lading, mill test certificate, certificate of origin, smelt-and-cast declaration, insurance certificate, NOM-050 labels.</p></div>
+  <div class="g2">
+    <div class="ex"><p class="ex-t"><i>Exhibit 17</i>Risks and responses</p>
+      <table><thead><tr><th>Risk</th><th style="text-align:left">Effect</th><th style="text-align:left">Response</th></tr></thead><tbody>
+      <tr><td>LME price falls</td><td style="text-align:left">−15% price (S1)</td><td style="text-align:left">Hedge on LME/MCX at order</td></tr>
+      <tr><td>Freight spike</td><td style="text-align:left">Freight ×2 (S2)</td><td style="text-align:left">Annual contracts, alternative routing</td></tr>
+      <tr><td>Energy / alumina cost</td><td style="text-align:left">+15% cost (S3)</td><td style="text-align:left">LME-linked price plus premium</td></tr>
+      <tr><td>Gulf price war</td><td style="text-align:left">UAE holds 33%</td><td style="text-align:left">Auto-grade quality, stock in Mexico</td></tr>
+      <tr><td>Mexico tariff returns</td><td style="text-align:left">20% tried in 2024</td><td style="text-align:left">Keep Plan B buyers qualified</td></tr>
+      <tr><td>US melt-and-pour rules</td><td style="text-align:left">Buyers pushed to N. American metal</td><td style="text-align:left">Target domestic die-casters; traceability</td></tr>
+      </tbody></table></div>
+    <div class="ex"><p class="ex-t"><i>Exhibit 18</i>Alternative plan</p>
+      <div class="res">
+        <div class="r big"><span>Plan B: Türkiye</span><span class="val">6% MFN</span></div>
+        <div class="r"><span>2nd in 3 of 5 weight sets; +4.7%/yr; India already 5.2%</span><span class="val">≈ USD 170/t penalty</span></div>
+        <div class="r big"><span>Plan C: Viet Nam</span><span class="val">Gulf share 5%</span></div>
+        <div class="r"><span>Trigger to switch</span><span class="val">Mexico tariff, or 2 quarters at worst case</span></div>
+      </div>
+      <p class="src">Source: ITC Market Access Map (India → Türkiye, tariff year 2026).</p></div>
+  </div>`;
 }
 
 /* ---------- inputs ---------- */
 const RNG=[['tpw',v=>fmt(v)+' t'],['weeks',v=>v+' weeks'],['price',v=>'USD '+fmt(v)],['share',v=>fmt(v,1)+'%'],['cop',v=>'USD '+fmt(v)],['alloy',v=>'USD '+fmt(v)],['land',v=>'USD '+fmt(v)],['frt',v=>'USD '+fmt(v)],['pct',v=>fmt(v,1)+'%']];
 function renderFixed(){
-  $('fixedInputs').innerHTML=Object.keys(S.fixed).map((k,i)=>`<div class="row"><span>${k}</span><input type="number" step="0.05" min="0" data-f="${k}"></div>`).join('');
+  $('fixedInputs').innerHTML=Object.keys(S.fixed).map(k=>`<div class="fx"><span>${k}</span><input type="number" step="0.05" min="0" data-f="${k}"></div>`).join('');
   $('fixedInputs').querySelectorAll('input').forEach(inp=>inp.oninput=e=>{S.fixed[e.target.dataset.f]=Math.max(0,+e.target.value||0);update();});
 }
 function syncInputs(){
@@ -990,45 +1169,58 @@ function bindInputs(){
   $('resetAll').onclick=()=>{S=JSON.parse(JSON.stringify(DEF));syncInputs();update();};
 }
 
-/* ---------- main update ---------- */
+/* ---------- update ---------- */
 let currentMkt=null;
 function update(){
   RNG.forEach(([k,f])=>$('v_'+k).textContent=f(S[k]));
   const sc=renderScore(); currentMkt=sc[0].m;
   const m=model(S), mk=currentMkt;
-  // how much
   const td=mk.qty_t*S.share/100, gap=(m.vol-td)/td*100;
   $('o_mq').textContent=fmt(mk.qty_t)+' t ('+mk.label+')'; $('o_mp').textContent='USD '+fmt(mk.ind_uv)+'/t';
   $('o_bu').textContent=fmt(m.vol)+' t'; $('o_td').textContent=fmt(td)+' t';
-  $('o_gap').innerHTML=(gap>0?'+':'')+fmt(gap,0)+'% '+(Math.abs(gap)<=25?'<span class="pill good">consistent</span>':'<span class="pill warn">check assumptions</span>');
+  $('o_gap').innerHTML=(gap>0?'+':'')+fmt(gap,0)+'% &nbsp;'+(Math.abs(gap)<=25?'<span class="tag good">Consistent</span>':'<span class="tag warn">Check assumptions</span>');
   $('o_rev').textContent=usdm(m.rev); $('o_ved').textContent=fmt(m.vol/2456000*100,1)+'%';
+  barChart($('c_vol'),[{l:'Bottom-up',v:m.vol,c:C.blue},{l:'Top-down',v:td,c:C.navy}],{W:520,rh:30,f:v=>fmt(v)+' t'});
+  $('h4title').textContent=`${fmt(m.vol)} tonnes in year one, worth ${usdm(m.rev)}; the top-down check lands within ${fmt(Math.abs(gap),0)}%`;
   // money
+  $('o_pr').textContent='USD '+fmt(S.price)+'/t';
   $('o_var').textContent='USD '+fmt(m.varc)+'/t'; $('o_fix').textContent='USD '+fmt(m.F/1e6,2)+' m';
   $('o_con').textContent='USD '+fmt(m.con)+'/t'; $('o_rev2').textContent=usdm(m.rev); $('o_prof').textContent=usdm(m.prof);
+  $('o_prof').style.color=m.prof<0?C.bad:'';
   $('o_marg').textContent=fmt(m.marg,1)+'%';
-  $('o_be').textContent=isFinite(m.be)?fmt(m.be)+' t':'never (contribution ≤ 0)';
-  $('o_bewk').textContent=isFinite(m.be)?fmt(m.bewk,1)+' weeks of shipments':'–';
+  $('o_be').textContent=isFinite(m.be)?fmt(m.be)+' t':'never';
+  $('o_bewk').textContent=isFinite(m.be)?fmt(m.bewk,1)+' weeks of shipments':'contribution ≤ 0';
   $('o_bep').textContent='USD '+fmt(m.bep)+'/t';
-  // stress
+  stackBar($('c_cost'),[{n:'Hot metal',v:S.cop,c:C.navy},{n:'Alloy & casting',v:S.alloy,c:'#33536E'},{n:'Freight & port',v:S.land+m.frtT,c:C.cyan},{n:'Ins. & finance',v:S.price*S.pct/100,c:C.mid},{n:'Contribution',v:Math.max(0,m.con),c:C.blue}],Math.max(S.price,m.varc),`Where each USD ${fmt(S.price)} of price goes (USD/t)`);
   const st=stressSet();
-  $('t_stress').innerHTML='<tr><th style="text-align:left">Scenario</th><th style="text-align:left">What changes</th><th>Volume t</th><th>Price</th><th>Cost/t</th><th>Revenue</th><th>Profit</th><th>Margin</th><th>Break-even</th></tr>'+
-   st.map(([n,d,r],i)=>`<tr class="${i===4?'hl':''}"><td>${n}</td><td style="text-align:left">${d}</td><td>${fmt(r.vol)}</td><td>${fmt(r.rev/r.vol)}</td><td>${fmt(r.varc)}</td><td>${fmt(r.rev/1e6,1)} m</td><td style="color:${r.prof<0?'var(--bad)':'inherit'}"><b>${fmt(r.prof/1e6,1)} m</b></td><td>${fmt(r.marg,1)}%</td><td>${isFinite(r.be)?fmt(r.be)+' t':'never'}</td></tr>`).join('');
+  $('t_stress').innerHTML='<thead><tr><th>Scenario</th><th style="text-align:left">What changes</th><th>Volume, t</th><th>Revenue</th><th>Profit</th><th>Margin</th><th>Break-even</th></tr></thead><tbody>'+
+   st.map(([n,d,r],i)=>`<tr class="${i===4?'worst':''}"><td>${n}</td><td style="text-align:left">${d}</td><td>${fmt(r.vol)}</td><td>${fmt(r.rev/1e6,1)} m</td><td style="color:${r.prof<0?C.bad:'inherit'}"><b>${fmt(r.prof/1e6,1)} m</b></td><td>${fmt(r.marg,1)}%</td><td>${isFinite(r.be)?fmt(r.be)+' t':'never'}</td></tr>`).join('')+'</tbody>';
   const mx=Math.max(...st.map(s=>Math.abs(s[2].prof)))||1;
-  barChart($('c_stress'),st.map(([n,,r])=>({l:n.split(' · ')[0].replace('Worst case (all together)','Worst case'),v:Math.max(0,r.prof/1e6),c:r.prof<0?'#b42318':(n==='Base'?'#1e7d4f':'#9db7d6')})),{max:mx/1e6,lw:90,W:560,rp:85,f:v=>'USD '+fmt(v,1)+' m'});
+  barChart($('c_stress'),st.map(([n,,r],i)=>({l:i===0?'Base':(i===4?'Worst case':n.split(' · ')[0]),v:r.prof/1e6,c:r.prof<0?C.bad:(i===0?C.blue:(i===4?C.warn:C.grey))})),{max:mx/1e6,W:560,rh:28,lw:96,rp:90,f:v=>(v<0?'loss ':'')+'USD '+fmt(v,1)+' m'});
   const w=st[4][2];
-  // summary
-  $('s_mkt').textContent=mk.label; $('s_score').textContent='score '+fmt(sc[0].score,1)+' · runner-up '+sc[1].m.label;
+  $('h5title').textContent=`USD ${fmt(m.prof/1e6,1)} m profit at ${fmt(m.marg,0)}% margin; break-even after ${isFinite(m.bewk)?fmt(m.bewk,1)+' weeks':'never'}, and ${w.prof>=0?'still positive in the worst case':'a loss in the worst case'}`;
+  $('ex4').innerHTML=`<b>The economics ${w.prof>=0?'hold up':'are fragile'}.</b> ${fmt(m.vol)} t a year earns ${usdm(m.prof)} (${fmt(m.marg,0)}% margin), breaks even after ${isFinite(m.bewk)?fmt(m.bewk,1)+' weeks':'—'}, and makes ${usdm(w.prof)} with all shocks at once.`;
+  $('heroTitle').textContent=`India → ${mk.label}: a ${usdm(m.rev).replace('USD ','USD ')} entry plan for Indian aluminium alloys`;
+  // summary band
+  $('s_mkt').textContent=mk.label; $('s_score').textContent='score '+fmt(sc[0].score,1)+' · next '+sc[1].m.label;
   $('s_vol').textContent=fmt(m.vol)+' t'; $('s_volsub').textContent=fmt(S.tpw)+' t × '+S.weeks+' wks';
   $('s_rev').textContent=usdm(m.rev); $('s_price').textContent='at USD '+fmt(S.price)+'/t';
-  $('s_prof').textContent=usdm(m.prof); $('s_marg').textContent=fmt(m.marg,1)+'% margin';
+  $('s_prof').textContent=usdm(m.prof); $('s_marg').textContent=fmt(m.marg,1)+'% margin'; $('s_prof').style.color=m.prof<0?C.bad:'';
   $('s_be').textContent=isFinite(m.be)?fmt(m.be)+' t':'never'; $('s_bewk').textContent=isFinite(m.be)?fmt(m.bewk,1)+' weeks':'contribution ≤ 0';
-  $('s_worst').textContent=usdm(w.prof); $('s_worst').style.color=w.prof<0?'var(--bad)':'inherit';
-  const [col,txt,sub]= m.prof<0?['var(--bad)','Not viable','base case loses money']: w.prof<0?['var(--warn)','Viable, with risk','worst case loses money']: w.marg<5?['var(--warn)','Viable, thin buffer','worst case barely profitable']:['var(--good)','Robust','profitable even in worst case'];
-  $('s_flag').innerHTML=`<span class="flag" style="background:${col}"></span>${txt}`; $('s_flagsub').textContent=sub;
+  $('s_worst').textContent=usdm(w.prof); $('s_worst').style.color=w.prof<0?C.bad:'';
+  const [col,txt,sub]= m.prof<0?[C.bad,'Not viable','base case loses money']: w.prof<0?[C.warn,'Viable, at risk','worst case loses money']: w.marg<5?[C.warn,'Viable, thin buffer','worst case barely positive']:[C.good,'Robust','profitable even in worst case'];
+  $('s_flag').innerHTML=`<span class="dot" style="background:${col}"></span>${txt}`; $('s_flagsub').textContent=sub;
   renderAccess(mk.code);
 }
 
-renderStatic(); renderPresets(); renderFixed(); bindInputs(); syncInputs(); update();
+/* ---------- nav highlight ---------- */
+function railSpy(){
+  const links=[...document.querySelectorAll('#rail a')];
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-30% 0px -60% 0px'});
+  ['s1','s2','s3','s4','s5','s6'].forEach(id=>io.observe($(id)));
+}
+
+renderStatic(); renderPresets(); renderFixed(); bindInputs(); syncInputs(); update(); railSpy();
 </script>
 </body>
 </html>
